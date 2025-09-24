@@ -1,4 +1,4 @@
-package com.api.todo_list_api.services;
+package com.api.todo_list_api.entities;
 
 import com.api.todo_list_api.enums.TaskPriority;
 import com.api.todo_list_api.enums.TaskStatus;
@@ -18,7 +18,7 @@ import java.util.UUID;
 public class Task {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
     @Column(nullable = false)
     private String title;
@@ -46,6 +46,10 @@ public class Task {
         this.status = status;
         this.priority = priority;
     }
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public void markAsCompleted() {
         this.status = TaskStatus.COMPLETED;
